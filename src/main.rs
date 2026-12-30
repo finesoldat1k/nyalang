@@ -36,6 +36,15 @@ fn main() -> ExitCode {
         }
     };
 
+    let types = match typecheck::check_expr(&ast) {
+        Ok(types) => types,
+        Err(error) => {
+            eprintln!("{}: {error:?}", filepath.display());
+            return ExitCode::FAILURE;
+        }
+    };
+
     println!("{ast:#?}");
+    println!("{types:#?}");
     return ExitCode::SUCCESS;
 }
